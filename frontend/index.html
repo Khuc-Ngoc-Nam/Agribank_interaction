@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agribank Interaction Timeline</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="top-strip">
+            <span>Personal Customers</span>
+            <span>Business Customers</span>
+            <span>Financial Services</span>
+            <span>About Agribank</span>
+        </div>
+        <div class="main-bar">
+            <div class="menu-mark" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="brand">
+                <span class="brand-name">AGRIBANK</span>
+            </div>
+            <div class="hotline">1900558818</div>
+        </div>
+    </header>
+
+    <main class="app-shell">
+        <section class="hero-band">
+            <div>
+                <p class="eyebrow">Production Loan Workflow</p>
+                <h1>Loan Status Tracking</h1>
+                <p class="hero-copy">Timeline-based communication between bank staff and customers.</p>
+            </div>
+            <button id="logoutButton" class="ghost-button hidden" type="button">Switch Account</button>
+        </section>
+
+        <section id="loginView" class="login-layout">
+            <div class="login-panel">
+                <h2>Online Banking Simulation</h2>
+                <p class="muted">Sign in with one of the prepared test accounts.</p>
+                <form id="loginForm" class="form-stack">
+                    <label>
+                        Account
+                        <select id="username" name="username" required>
+                            <option value="">Loading accounts...</option>
+                        </select>
+                    </label>
+                    <label>
+                        Password
+                        <input id="password" name="password" type="password" value="2471295" required>
+                    </label>
+                    <button class="primary-button" type="submit">Sign In</button>
+                    <p id="loginMessage" class="message" role="status"></p>
+                </form>
+            </div>
+            <div class="service-panel">
+                <h2>Loan Application Services</h2>
+                <div class="service-grid">
+                    <div>
+                        <span class="service-icon">01</span>
+                        <strong>Submit Profile</strong>
+                        <p>Staff records customer information for a production loan.</p>
+                    </div>
+                    <div>
+                        <span class="service-icon">02</span>
+                        <strong>Notify Parties</strong>
+                        <p>The system creates matching timeline notifications.</p>
+                    </div>
+                    <div>
+                        <span class="service-icon">03</span>
+                        <strong>Track Updates</strong>
+                        <p>Staff and customers see events in their own timeline view.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="workspaceView" class="workspace hidden">
+            <div class="workspace-head">
+                <div>
+                    <p id="roleLabel" class="eyebrow">Workspace</p>
+                    <h2 id="workspaceTitle">Timeline</h2>
+                </div>
+                <div id="currentUserBadge" class="user-badge"></div>
+            </div>
+
+            <div id="staffLayout" class="content-grid hidden">
+                <form id="loanForm" class="application-form">
+                    <div class="section-title">
+                        <h3>New Customer Profile</h3>
+                    </div>
+
+                    <label>
+                        Customer Account
+                        <select name="customer_id" id="customerSelect" required></select>
+                    </label>
+
+                    <div class="two-column">
+                        <label>
+                            Full Name
+                            <input name="name" type="text" autocomplete="name" required>
+                        </label>
+                        <label>
+                            Age
+                            <input name="age" type="number" min="1" step="1" required>
+                        </label>
+                    </div>
+
+                    <div class="two-column">
+                        <label>
+                            Gender
+                            <select name="gender" required>
+                                <option value="">Select gender</option>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </label>
+                        <label>
+                            Marital Status
+                            <select name="marital_status" required>
+                                <option value="">Select status</option>
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
+                                <option value="Divorced">Divorced</option>
+                                <option value="Widowed">Widowed</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <label>
+                        Address
+                        <input name="address" type="text" required>
+                    </label>
+
+                    <div class="two-column">
+                        <label>
+                            Occupation
+                            <input name="occupation" type="text" required>
+                        </label>
+                        <label>
+                            Income
+                            <input name="income" type="number" min="0" step="0.01" required>
+                        </label>
+                    </div>
+
+                    <label>
+                        Loan Purpose
+                        <textarea name="loan_purpose" rows="3" required></textarea>
+                    </label>
+
+                    <label>
+                        CIC Credit History
+                        <textarea name="cic_credit_history" rows="3" required></textarea>
+                    </label>
+
+                    <button class="primary-button" type="submit">Submit Customer Profile</button>
+                    <p id="formMessage" class="message" role="status"></p>
+                </form>
+
+                <form id="appointmentForm" class="appointment-form hidden">
+                    <div class="section-title">
+                        <h3>Appraisal Appointment</h3>
+                    </div>
+
+                    <label>
+                        Loan Profile
+                        <select name="loan_profile_id" id="loanProfileSelect" required></select>
+                    </label>
+
+                    <label>
+                        Appraisal Date
+                        <input name="appraisal_date" type="date" required>
+                    </label>
+
+                    <fieldset class="document-checklist">
+                        <legend>Required Documents</legend>
+
+                        <label class="checkbox-row select-all-row">
+                            <input id="selectAllDocuments" type="checkbox">
+                            <span>Select All</span>
+                        </label>
+
+                        <div class="document-group">
+                            <h4>Legal Documents</h4>
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="required_documents" value="ID/Passport" data-document-option>
+                                <span>ID/Passport</span>
+                            </label>
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="required_documents" value="Family register" data-document-option>
+                                <span>Family register</span>
+                            </label>
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="required_documents" value="Marriage certificate" data-document-option>
+                                <span>Marriage certificate</span>
+                            </label>
+                        </div>
+
+                        <div class="document-group">
+                            <h4>Income Proof</h4>
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="required_documents" value="Labor contract" data-document-option>
+                                <span>Labor contract</span>
+                            </label>
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="required_documents" value="3-6 months income statement" data-document-option>
+                                <span>3-6 months income statement</span>
+                            </label>
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="required_documents" value="Business license/tax reports" data-document-option>
+                                <span>Business license/tax reports</span>
+                            </label>
+                        </div>
+
+                        <div class="document-group">
+                            <h4>Loan Purpose</h4>
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="required_documents" value="Business plan" data-document-option>
+                                <span>Business plan</span>
+                            </label>
+                        </div>
+
+                        <div class="document-group">
+                            <h4>Collateral</h4>
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="required_documents" value="Land use right certificate" data-document-option>
+                                <span>Land use right certificate</span>
+                            </label>
+                            <label class="checkbox-row">
+                                <input type="checkbox" name="required_documents" value="Asset ownership certificate" data-document-option>
+                                <span>Asset ownership certificate</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <button class="primary-button" type="submit">Send</button>
+                    <p id="appointmentMessage" class="message" role="status"></p>
+                </form>
+
+                <form id="documentCompletionForm" class="document-completion-form hidden">
+                    <div class="section-title">
+                        <h3>Document Completion</h3>
+                        <p>Review documents received from the customer.</p>
+                    </div>
+
+                    <label>
+                        Customer Profile
+                        <select name="appointment_id" id="documentTaskSelect" required></select>
+                    </label>
+
+                    <div id="documentCompletionStatus" class="task-status"></div>
+                    <div id="documentCompletionChecklist" class="provided-checklist"></div>
+
+                    <button id="documentCompletionSubmitButton" class="primary-button" type="submit">Submit</button>
+                    <p id="documentCompletionMessage" class="message" role="status"></p>
+                </form>
+
+                <form id="loanDecisionForm" class="loan-decision-form hidden">
+                    <div class="section-title">
+                        <h3>Loan Decision</h3>
+                        <p>Record the final review result for a completed profile.</p>
+                    </div>
+
+                    <label>
+                        Customer Profile
+                        <select name="document_completion_id" id="decisionTaskSelect" required></select>
+                    </label>
+
+                    <fieldset class="decision-options">
+                        <legend>Decision</legend>
+                        <label class="radio-row">
+                            <input type="radio" name="decision" value="approval" required>
+                            <span>Approval</span>
+                        </label>
+                        <label class="radio-row">
+                            <input type="radio" name="decision" value="rejection" required>
+                            <span>Rejection</span>
+                        </label>
+                    </fieldset>
+
+                    <div id="rejectionFields" class="decision-fields hidden">
+                        <label>
+                            Reason for rejection
+                            <input name="rejection_reason" type="text">
+                        </label>
+                        <label>
+                            Proposed solution
+                            <input name="proposed_solution" type="text">
+                        </label>
+                    </div>
+
+                    <div id="approvalFields" class="decision-fields hidden">
+                        <label>
+                            Disbursement appointment time
+                            <input name="disbursement_date" type="date">
+                        </label>
+                    </div>
+
+                    <button class="primary-button" type="submit">Submit</button>
+                    <p id="loanDecisionMessage" class="message" role="status"></p>
+                </form>
+
+                <section id="disbursementForm" class="disbursement-form hidden">
+                    <div class="section-title">
+                        <h3>Disbursement</h3>
+                        <p>Complete fund release for confirmed approved loans.</p>
+                    </div>
+
+                    <label>
+                        Customer Profile
+                        <select id="disbursementTaskSelect" required></select>
+                    </label>
+
+                    <button id="disbursedButton" class="prominent-button" type="button">Disbursed</button>
+                    <p id="disbursementMessage" class="message" role="status"></p>
+                </section>
+
+                <aside class="timeline-panel">
+                    <div class="section-title">
+                        <h3>Timeline Notifications</h3>
+                        <p>Updates refresh automatically.</p>
+                    </div>
+                    <div id="staffTimeline" class="timeline"></div>
+                </aside>
+            </div>
+
+            <div id="customerLayout" class="content-grid customer-layout hidden">
+                <div class="customer-primary">
+                    <div id="reminderBanner" class="reminder-banner hidden" role="status"></div>
+
+                    <section id="appointmentLetter" class="letter-panel hidden">
+                        <div class="letter-head">
+                            <p class="eyebrow">Formal Appraisal Notice</p>
+                            <h3>Appointment Confirmation</h3>
+                        </div>
+                        <p id="letterGreeting" class="letter-greeting"></p>
+                        <p id="letterBody"></p>
+                        <dl class="appointment-details">
+                            <div>
+                                <dt>Time and Date</dt>
+                                <dd id="letterDateTime"></dd>
+                            </div>
+                            <div>
+                                <dt>Address</dt>
+                                <dd id="letterAddress"></dd>
+                            </div>
+                        </dl>
+                        <p class="letter-subtitle">Required documents:</p>
+                        <ul id="letterDocuments" class="document-list"></ul>
+                        <p id="letterAssistance" class="letter-note">
+                            Please confirm the appointment so the bank can prepare to serve you best. If you need assistance or wish to change the time, please immediately contact our hotline: 1900 5588 18 / 024.3205.3205.
+                        </p>
+                        <div id="confirmationControls" class="confirmation-controls">
+                            <label class="checkbox-row">
+                                <input id="confirmAppointmentCheckbox" type="checkbox">
+                                <span>Confirm appointment</span>
+                            </label>
+                            <button id="confirmAppointmentButton" class="primary-button" type="button">Send Confirmation</button>
+                        </div>
+                        <p id="confirmMessage" class="message" role="status"></p>
+                    </section>
+
+                    <section id="supplementLetter" class="letter-panel hidden">
+                        <div class="letter-head">
+                            <p class="eyebrow">Document Supplement Notice</p>
+                            <h3>Additional Documents Required</h3>
+                        </div>
+                        <p id="supplementLetterText" class="letter-paragraph"></p>
+                        <ul id="supplementDocuments" class="document-list"></ul>
+                        <p id="supplementThanks" class="letter-paragraph">Agribank sincerely thanks you for your cooperation!</p>
+                        <div id="supplementConfirmationControls" class="confirmation-controls">
+                            <label class="checkbox-row">
+                                <input id="supplementConfirmCheckbox" type="checkbox">
+                                <span>Confirm</span>
+                            </label>
+                            <button id="supplementConfirmButton" class="primary-button" type="button">Submit</button>
+                        </div>
+                        <p id="supplementMessage" class="message" role="status"></p>
+                    </section>
+
+                    <section id="decisionLetter" class="letter-panel hidden">
+                        <div class="letter-head">
+                            <p class="eyebrow">Loan Decision Notice</p>
+                            <h3 id="decisionLetterTitle"></h3>
+                        </div>
+                        <p id="decisionLetterGreeting" class="letter-greeting"></p>
+                        <p id="decisionLetterIntro" class="letter-paragraph"></p>
+                        <div id="rejectionLetterDetails" class="decision-letter-details hidden">
+                            <p><strong>Current issue:</strong> <span id="rejectionReasonText"></span></p>
+                            <p><strong>Agribank's support direction:</strong> <span id="rejectionSolutionText"></span></p>
+                            <p>Agribank is always ready to accompany you in future collaborations. If you need support, please call our hotline: 1900 5588 18 / 024.3205.3205.</p>
+                        </div>
+                        <div id="approvalLetterDetails" class="decision-letter-details hidden">
+                            <ul id="approvalDecisionList" class="document-list"></ul>
+                            <button id="confirmDisbursementButton" class="primary-button" type="button">Confirm Disbursement</button>
+                        </div>
+                        <p id="loanDecisionCustomerMessage" class="message" role="status"></p>
+                    </section>
+                </div>
+
+                <aside class="timeline-panel">
+                    <div class="section-title">
+                        <h3>Timeline Notifications</h3>
+                        <p>Updates refresh automatically.</p>
+                    </div>
+                    <div id="customerTimeline" class="timeline"></div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <div id="completionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="completionModalText">
+        <div class="modal-panel">
+            <p id="completionModalText" class="modal-copy"></p>
+            <div class="modal-actions">
+                <button id="completionNoButton" class="secondary-button" type="button">No</button>
+                <button id="completionYesButton" class="primary-button" type="button">Yes</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="disbursementModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="disbursementModalText">
+        <div class="modal-panel">
+            <p id="disbursementModalText" class="modal-copy"></p>
+            <div class="modal-actions">
+                <button id="disbursementNoButton" class="secondary-button" type="button">No</button>
+                <button id="disbursementYesButton" class="primary-button" type="button">Yes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
